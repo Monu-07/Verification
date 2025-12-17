@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Certificate Verification</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="app-container">
+    <header>
+        <h1>Educational Certificate Verification</h1>
+    </header>
+
+    <main id="screen-container">
+        <!-- LOGIN / REGISTER -->
+        <section id="login-screen" class="screen active">
+            <h2>LOGIN</h2>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Enter email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Enter password" required>
+                </div>
+                <button class="btn primary" type="submit">LOG IN</button>
+                <a href="#" class="forgot-password">Forgot password?</a>
+
+                <div class="divider">OR</div>
+                <button id="register-toggle" class="btn secondary">Register an Account</button>
+            </form>
+
+            <form id="register-form" class="hidden">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Enter email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Create password" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Confirm password" required>
+                </div>
+                <button class="btn primary" type="submit">REGISTER ACCOUNT</button>
+
+                <div class="divider">OR</div>
+                <button id="login-toggle" class="btn secondary">Back to Login</button>
+            </form>
+        </section>
+
+        <!-- HOME DASHBOARD -->
+        <section id="home-screen" class="screen hidden">
+            <h2>Welcome, User!</h2>
+
+            <div class="dashboard-grid">
+                <div class="card action-card">
+                    <i class="fas fa-qrcode"></i>
+                    <p>Scan New Certificate</p>
+                </div>
+                <div class="card action-card">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Upload From Device</p>
+                </div>
+                <div class="card action-card">
+                    <i class="fas fa-history"></i>
+                    <p>Recent Verifications</p>
+                </div>
+                <div class="card action-card">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Help & Support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATE DETAILS -->
+        <section id="details-screen" class="screen hidden">
+            <div class="screen-header">
+                <button id="back-to-home" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>CERTIFICATE DETAILS</h2>
+            </div>
+
+            <div class="certificate-details">
+                <p><strong>NAME:</strong> [User Name]</p>
+                <p><strong>COURSE:</strong> B.Tech - Computer Science</p>
+                <p><strong>INSTITUTION:</strong>K L University</p>
+                <p><strong>ISSUE DATE:</strong> 01/01/2025</p>
+                <p class="status-valid">VERIFIED &amp; VALID</p>
+            </div>
+            <button class="btn primary">DOWNLOAD CERTIFICATE</button>
+        </section>
+
+        <!-- PROFILE SCREEN -->
+        <section id="profile-screen" class="screen hidden">
+            <div class="screen-header">
+                <button class="back-btn back-to-home-generic">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>PROFILE</h2>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 id="profile-name">User Name</h3>
+                <p class="profile-email">user@example.com</p>
+
+                <div class="profile-info">
+                    <p><strong>Role:</strong> Student</p>
+                    <p><strong>Verified Certificates:</strong> 3</p>
+                    <p><strong>Member Since:</strong> Jan 2024</p>
+                </div>
+
+                <button class="btn secondary">Edit Profile (coming soon)</button>
+                <button class="btn primary" id="logout-btn">Log Out</button>
+            </div>
+        </section>
+
+        <!-- HELP & SUPPORT SCREEN -->
+        <section id="help-screen" class="screen hidden">
+            <div class="screen-header">
+                <button class="back-btn back-to-home-generic">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>HELP & SUPPORT</h2>
+            </div>
+
+            <div class="help-content">
+                <h3>How can this app help you?</h3>
+                <p>Use the QR Scanner or Upload options to verify whether an educational certificate is valid.</p>
+
+                <h3>Frequently Asked Questions</h3>
+                <ul>
+                    <li><strong>How do I scan a certificate?</strong> Open the Scan tab and point your camera at the QR code.</li>
+                    <li><strong>Can I save certificates?</strong> Verified certificates appear in the Recent Verifications section.</li>
+                    <li><strong>Is my data safe?</strong> Only basic verification data is stored for your account.</li>
+                </ul>
+
+                <h3>Contact Us</h3>
+                <p>Email: support@certificateverifyapp.com</p>
+                <p>Phone: +91-99999-00000</p>
+            </div>
+        </section>
+
+        <!-- SCAN SCREEN (camera preview) -->
+        <section id="scan-screen" class="screen hidden">
+            <div class="screen-header">
+                <button class="back-btn back-to-home-generic">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>SCAN CERTIFICATE</h2>
+            </div>
+
+            <p>Point your camera at the QR code on the certificate.</p>
+
+            <div class="scan-preview">
+                <video id="camera-stream" autoplay playsinline></video>
+            </div>
+
+            <p class="scan-note">
+                Demo: only camera preview is implemented. QR decoding can be added later using a library like html5-qrcode.[web:47]
+            </p>
+        </section>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+        <a href="#home" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#scan" class="nav-item">
+            <i class="fas fa-qrcode"></i>
+            <span>Scan</span>
+        </a>
+        <a href="#upload" class="nav-item">
+            <i class="fas fa-upload"></i>
+            <span>Upload</span>
+        </a>
+        <a href="#profile" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
